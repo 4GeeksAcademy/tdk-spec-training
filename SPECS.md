@@ -22,8 +22,15 @@
 
 ## Project Overview
 
-### Purpose
-The AgentHub Admin Panel is an internal management dashboard for the founding team to oversee all agents, users, skills, contracts, and system errors in the SaaS platform. The interface must be professional, intuitive, and serve as a visual specification for future backend integration.
+### Product Description
+AgentHub is an internal SaaS platform for managing intelligent agents, skills, rentals, and system health. The admin panel is a visual prototype for the platform's operations dashboard, designed for an admin user who manages users, monitors agent performance, and oversees contracts and error resolution.
+
+### Admin User
+The admin user is a product operations manager or platform administrator responsible for:
+- reviewing platform metrics and agent health
+- managing user accounts and agent access
+- auditing skill usage and contract status
+- triaging system errors and resolving issues
 
 ### Goals
 - Provide at-a-glance visibility into platform health and performance
@@ -558,6 +565,32 @@ Monitor and troubleshoot agent execution errors.
    - On confirm: show success message, remove from list (or show as "Resolved" state; prototype doesn't persist)
 
 ---
+
+## Component Inventory
+
+The prototype reuses the following UI components across sections:
+- **Sidebar**: persistent navigation panel with section links and active link indicator
+- **Metric Card**: small summary card with icon, label, value, and optional trend text
+- **Action Dropdown**: vertical ellipsis menu with contextual actions for rows or cards
+- **Modal**: overlay panel with title, body content, and action buttons for details and confirmations
+- **Badge**: colored status pill for plans, statuses, error severity, and contract tags
+- **Collapsible Skill List**: expandable list under agent rows showing skills and details
+- **Dark Mode Toggle**: top-bar button that switches the document theme and updates UI colors
+
+## Acceptance Criteria
+
+1. The sidebar includes navigation links for all six sections and clearly highlights the active section.
+2. Clicking a sidebar link switches sections without reloading the page and updates the active state.
+3. The top bar contains a persistent dark mode toggle that updates the page theme.
+4. The dashboard includes four metric cards and a full-width chart placeholder with dashed border.
+5. The user management table includes a functional action dropdown with "View detail" and "Delete" options.
+6. The user detail action opens a modal showing user information and can be closed by clicking the close icon or Cancel.
+7. The agent management rows support expandable skill lists with a chevron toggle and reveal nested content.
+8. Action dropdowns close when an option is clicked or when clicking outside the menu.
+9. All modals can be dismissed with the close icon, Cancel button, or by clicking the backdrop.
+10. The skills section displays a grid of skill cards with descriptions, agent counts, and action dropdowns.
+11. The contracts section includes a table with itemized skill badges and a contract detail modal.
+12. The error log section uses color-coded badges for severity and includes a modal for error details.
 
 ## Data Models & Sample Data
 
