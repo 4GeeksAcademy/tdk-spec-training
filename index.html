@@ -698,10 +698,14 @@
     function applyTheme(theme) {
       if (theme === 'dark') {
         document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.body.classList.add('dark');
         themeIcon.textContent = '☀️';
         themeLabel.textContent = 'Light mode';
       } else {
         document.documentElement.classList.remove('dark');
+        document.documentElement.removeAttribute('data-theme');
+        document.body.classList.remove('dark');
         themeIcon.textContent = '🌙';
         themeLabel.textContent = 'Dark mode';
       }
@@ -713,6 +717,7 @@
       applyTheme(initial);
       themeToggle.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
+        document.body.classList.toggle('dark');
         applyTheme(isDark ? 'dark' : 'light');
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
       });
